@@ -35,9 +35,10 @@
   visibility: hidden;
 }
 .logo {
-  display: block;
-  width: min(360px, 70vw);
-  height: auto;
+  margin: 0;
+  font-family: var(--font-name), var(--font-display), sans-serif;
+  font-size: clamp(1.6rem, 4vw, 2.6rem);
+  letter-spacing: 0.04em;
 }
 .logo span { color: var(--accent); }
 .bar {
