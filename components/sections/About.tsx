@@ -20,7 +20,7 @@ export default function About({ ref, active }: { ref: Ref<HTMLElement>; active: 
         <p className={s.text}>{about.text}</p>
 
         <div className={styles.row}>
-          <a className={s.btnYellow} href={profile.cvUrl} download>
+          <a className={s.btnYellow} href={profile.cvUrl} target="_blank" rel="noopener noreferrer">
             Download CV <Download size={18} />
           </a>
           <ul className={`${styles.focus} ${s.glass}`}>

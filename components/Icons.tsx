@@ -1,12 +1,15 @@
 import {
+  siCloudflare,
   siCpanel,
   siDocker,
+  siFlutter,
   siFacebook,
   siGit,
   siGooglecloud,
   siInstagram,
   siLaravel,
   siMysql,
+  siN8n,
   siNextdotjs,
   siNginx,
   siPhp,
@@ -14,6 +17,7 @@ import {
   siReact,
   siShopify,
   siWhatsapp,
+  siWoocommerce,
   siWordpress,
   type SimpleIcon,
 } from "simple-icons";
@@ -32,6 +36,10 @@ const TECH: Record<string, SimpleIcon> = {
   Nginx: siNginx,
   cPanel: siCpanel,
   Git: siGit,
+  WooCommerce: siWoocommerce,
+  Flutter: siFlutter,
+  Cloudflare: siCloudflare,
+  n8n: siN8n,
 };
 
 function Brand({ icon, size = 26 }: { icon: SimpleIcon; size?: number }) {

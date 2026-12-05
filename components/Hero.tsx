@@ -43,7 +43,7 @@ export default function Hero({ ref, bubbleRef, nameShown, greetDone, panel, inte
       <div className={`${styles.panel} ${styles.panelRight}`} data-visible={panel === "right"}>
         <p className={styles.kicker}>Let&apos;s work together</p>
         <div className={styles.cta}>
-          <a className={`${styles.btn} ${styles.btnPrimary}`} href={profile.cvUrl} download tabIndex={focusable("right")}>
+          <a className={`${styles.btn} ${styles.btnPrimary}`} href={profile.cvUrl} target="_blank" rel="noopener noreferrer" tabIndex={focusable("right")}>
             Download CV
           </a>
           <a className={`${styles.btn} ${styles.btnGhost}`} href="#contact" tabIndex={focusable("right")}>

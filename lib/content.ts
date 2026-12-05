@@ -1,4 +1,4 @@
-// Copy from codrammer.com and the section designs in /assets.
+// Copy from codrammer.com and the CV at cv.codrammer.com (experience, education, skills).
 
 /** Started working professionally on 15 Nov 2022; all "years of experience" text comes from this. */
 export const CAREER_START = new Date(2022, 10, 15);
@@ -14,9 +14,9 @@ export const profile = {
   brand: "codrammer",
   firstName: "Usama",
   lastName: "Shaheen",
-  roles: ["Full Stack PHP Developer", "PHP Web Developer", "WordPress Developer", "Full Stack Developer"],
+  roles: ["Full Stack Developer", "Senior Developer at Fly Web Solutions", "Shopify & WordPress Developer", "PHP / Laravel Developer"],
   intro:
-    `A passionate web developer with ${yearsText} of hands-on experience building modern, responsive websites.`,
+    `A Full Stack Developer with ${yearsText} of experience and 20+ client projects across Shopify, WordPress, Laravel and React.`,
   tagline: "Codrammer is a fusion of code and program — clean code plus smart problem-solving.",
   // one motivational line per weekday (index = Date.getDay(), Sunday first), shown above his head
   quotes: [
@@ -32,7 +32,7 @@ export const profile = {
   whatsapp: { label: "+92 314 6552416", href: "https://wa.me/923146552416" },
   location: "Karachi, Pakistan",
   availability: "Open for freelance projects",
-  cvUrl: "#", // TODO: link to the CV file, e.g. "/usama-shaheen-cv.pdf" placed in /public
+  cvUrl: "https://cv.codrammer.com/", // online CV (has its own "Download PDF" button)
   nav: [
     { label: "Home", href: "#home" },
     { label: "About", href: "#about" },
@@ -41,7 +41,7 @@ export const profile = {
     { label: "Contact", href: "#contact" },
   ],
   socials: [
-    { label: "LinkedIn", href: "https://www.linkedin.com/in/m-usama-shaheen-0a75a492/" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/muhammad-usama-shaheen-0a75a492/" },
     { label: "Facebook", href: "https://www.facebook.com/usamashaheen1999/" },
     { label: "Instagram", href: "https://www.instagram.com/cod_rammer/" },
   ],
@@ -50,8 +50,8 @@ export const profile = {
 export const about = {
   headline: "A Full-Stack Developer who turns ideas into",
   highlight: "real, working products.",
-  text: "I build modern web experiences using Laravel, WordPress, Shopify and modern JavaScript. I enjoy solving problems, learning new things and creating clean, efficient and user-friendly solutions.",
-  focus: ["Web Development", "E-commerce", "Server Management", "Problem Solving"],
+  text: "Senior Developer at Fly Web Solutions, building WordPress, WooCommerce, Shopify and PHP projects for clients in the US, Canada and beyond. As a freelancer I own Shopify development for Bushnell Golf and Foresight Sports, from a custom Shopify app to AI automations on Cloudflare Workers. I focus on fast, secure, well-tracked websites that bring business results.",
+  focus: ["Shopify & E-commerce", "WordPress & WooCommerce", "Full Stack Web Apps", "AI Automation"],
   stats: [
     { value: `${fullYears}+ Years`, label: "Professional Experience", icon: "code", tone: "blue" },
     { value: "20+", label: "Projects Completed", icon: "briefcase", tone: "green" },
@@ -65,20 +65,20 @@ export const skills = {
   highlight: "Real Products",
   text: "Technologies and tools I use to design, develop and deploy modern web experiences.",
   // logos shown in the compact section
-  highlights: ["PHP", "Laravel", "WordPress", "Shopify", "React", "Next.js", "MySQL", "AWS", "Docker", "Git"],
+  highlights: ["Shopify", "WordPress", "WooCommerce", "PHP", "Laravel", "React", "Next.js", "Flutter", "Cloudflare", "n8n"],
   // full list (codrammer.com "Professional Skills"), shown in the resume drawer
   groups: [
     {
       title: "Frontend Development",
-      items: [["HTML / CSS / JavaScript", 100], ["React.js", 95], ["Next.js", 80], ["Nuxt.js", 60]],
+      items: [["HTML / CSS / JavaScript", 100], ["React.js", 95], ["Next.js", 80], ["Nuxt.js", 60], ["Flutter / Dart", 70]],
     },
     {
       title: "Backend Development",
-      items: [["PHP Core", 100], ["Laravel", 100], ["CodeIgniter", 90], ["Python", 50], [".NET", 20]],
+      items: [["PHP Core", 100], ["Laravel", 100], ["CodeIgniter", 90], ["Node.js", 70], ["REST APIs", 95], ["Python", 50], [".NET / C#", 40]],
     },
     {
       title: "CMS & E-commerce",
-      items: [["WordPress Theme Customization", 90], ["Plugin Development", 80], ["Shopify Store Creation", 80], ["Custom E-commerce Platform", 90]],
+      items: [["Shopify / Liquid", 95], ["Shopify Apps", 80], ["WordPress Theme Customization", 90], ["Plugin Development", 80], ["WooCommerce", 90], ["Elementor", 90], ["Wix", 70], ["Custom E-commerce Platform", 90]],
     },
     {
       title: "DevOps & Server Management",
@@ -90,7 +90,11 @@ export const skills = {
     },
     {
       title: "Tools & Platforms",
-      items: [["Git / GitHub / GitLab", 100], ["cPanel / WHM / CyberPanel", 100], ["MySQL / PostgreSQL", 100], ["Android Development", 80]],
+      items: [["Git / GitHub / GitLab", 100], ["cPanel / WHM / CyberPanel", 100], ["MySQL / PostgreSQL / MS SQL", 100], ["Docker", 70], ["Android Development", 80]],
+    },
+    {
+      title: "AI, Automation & Analytics",
+      items: [["Cloudflare Workers", 90], ["n8n Workflows", 85], ["LLM / AI Models", 85], ["PostHog / GTM Tracking", 85], ["Pusher", 70]],
     },
   ] as { title: string; items: [string, number][] }[],
   experienceIntro: `${yearsText[0].toUpperCase()}${yearsText.slice(1)} of professional experience since Nov 2022.`,
@@ -98,46 +102,60 @@ export const skills = {
   experience: [
     {
       years: "Jan 2026 – Present",
-      role: "Full Stack Developer",
-      company: "Fly WebSolutions",
-      detail: "Full-time",
+      role: "Senior Developer",
+      company: "Fly Web Solutions",
+      detail: "WordPress • WooCommerce • Shopify • PHP • Liquid • Elementor • GTM",
       current: true,
-      text: "Working full-time as a Full Stack Developer since 19 January 2026.",
+      text: "Building and maintaining WordPress, WooCommerce and Shopify sites for international clients, including the US and Canada. Developing custom themes, landing pages and e-commerce features with PHP, Liquid, Elementor and JavaScript, setting up analytics, Google Tag Manager tracking and marketing integrations, and improving speed, SEO, security and mobile responsiveness.",
+    },
+    {
+      years: "Nov 2022 – Present",
+      role: "Freelance Full Stack Developer",
+      company: "Self-Employed (Upwork, Fiverr & direct clients)",
+      detail: "Shopify Apps • Web Pixels • PostHog • Cloudflare Workers • AI • SEO",
+      current: true,
+      text: "Completed 20+ projects for international clients. Since March 2026, owning Shopify development for Bushnell Golf and its sister brand Foresight Sports: Shopify Web Pixels for custom analytics with PostHog and AudioHook, a custom Shopify app for internal needs, a Liquid shipping progress bar fix, a Shogun FAQ accordion, AI automations on Cloudflare Workers, and SEO and product lifecycle work (redirects, archive pages for discontinued models, meta titles and descriptions).",
     },
     {
       years: "Sep 2025 – Dec 2025",
       role: "PHP Web Developer",
       company: "Beyond Bitz (Contract)",
       detail: "Laravel • Zoho APIs • Payments • REST APIs",
-      text: "Developed and optimized backend functionality using PHP and Laravel. Integrated Zoho APIs and automated business workflows to improve efficiency. Built secure payment integrations and scalable, reusable RESTful APIs to support application growth.",
+      text: "Developed and optimized backend functionality with PHP and Laravel. Integrated Zoho APIs and automated business workflows, and built secure payment integrations and reusable REST APIs.",
     },
     {
       years: "Jan 2024 – Dec 2024",
       role: "WordPress Developer",
       company: "Enfluenco",
-      detail: "Custom plugins • SEO • Security • Performance",
-      text: "Developed and maintained the official WordPress website, including custom plugin development and modifications. Actively improved SEO, implemented security best practices, and optimized site performance. Ensured high availability, faster load times, and a smooth user experience.",
+      detail: "Custom theme & plugins • SEO • Security • Performance",
+      text: "Developed and maintained the official WordPress website with custom theme and plugin changes, and improved its SEO, security and overall performance.",
     },
     {
       years: "Sep 2023 – Nov 2024",
       role: "Full Stack Developer",
-      company: "Sky Guru (Remote)",
+      company: "Sky Guru",
       detail: ".NET 4.5 • Shopify • Wix • 20+ client sites",
-      text: "Worked on multiple client projects using .NET Framework 4.5, along with Shopify and Wix platforms. Developed and maintained web applications, implemented custom features, and optimized site performance. Improved UX, SEO, and page load speed for 20+ client websites, resulting in better engagement and search visibility.",
+      text: "Worked on client projects using .NET Framework 4.5, Shopify and Wix, improving performance, UX and SEO for 20+ client websites.",
     },
     {
       years: "Nov 2022 – Aug 2025",
       role: "Junior Full Stack Developer",
       company: "Grand Insight",
-      detail: "Laravel • CodeIgniter • React • Next.js • AWS • GCP",
-      text: "Joined as a Data Entry Operator in November 2022 and was promoted to Junior Developer after 3 months based on performance and skill growth. Worked across backend (PHP, Laravel, CodeIgniter) and frontend (React, Next.js), and contributed to server management, deployment, and cloud integrations (AWS, GCP).",
+      detail: "WordPress • Laravel • Wix • Custom APIs • CRM automation",
+      text: "Developed WordPress, Laravel and Wix projects for clients, built custom APIs and automated CRM data flows. Promoted from Data Entry to Developer, then to Junior Full Stack Developer.",
     },
   ] as { years: string; role: string; company: string; detail: string; text: string; current?: boolean }[],
   educationIntro: "Formal education and certifications that shaped my skills.",
   // newest first (codrammer.com)
   education: [
     {
-      years: "In progress",
+      years: "Certified",
+      title: "HackerRank Certifications",
+      school: "HackerRank (verified skill certificates)",
+      text: "Software Engineer, React, Node.js, JavaScript, SQL (Advanced), Java and CSS.",
+    },
+    {
+      years: "2025 – Present",
       title: "BS Computer Science (BSCS)",
       school: "Virtual University of Pakistan",
       text: "BSCS program with a strong foundation in computer science principles, software development, and modern technologies.",
@@ -145,13 +163,13 @@ export const skills = {
     },
     {
       years: "2021 – 2023",
-      title: "Diploma in Software Engineering – ACCP Prime",
-      school: "Aptech Computer Education",
+      title: "ACCP Diploma in Software Engineering",
+      school: "Aptech Pakistan",
       text: "Completed a comprehensive 3-year diploma program focused on modern software development technologies including PHP, JavaScript frameworks (React, Next.js), database management, cloud computing, and DevOps.",
     },
     {
       years: "2019 – 2020",
-      title: "HSC – I.Com (Commerce)",
+      title: "Intermediate in Business Studies (I.Com)",
       school: "Aisha Bawany Government College No. 2, Karachi",
       text: "Studied core subjects in commerce, including accounting, business mathematics, and economics, while independently pursuing skills in IT and web development alongside formal education.",
     },
