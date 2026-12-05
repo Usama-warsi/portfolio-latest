@@ -43,7 +43,7 @@ export const profile = {
   socials: [
     { label: "LinkedIn", href: "https://www.linkedin.com/in/muhammad-usama-shaheen-0a75a492/" },
     { label: "Facebook", href: "https://www.facebook.com/usamashaheen1999/" },
-    { label: "Instagram", href: "https://www.instagram.com/cod_rammer/" },
+    { label: "Instagram", href: "https://www.instagram.com/u_samashaheen/" },
   ],
 };
 
