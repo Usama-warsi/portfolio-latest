@@ -119,9 +119,8 @@ export default function Experience() {
       </div>
 
       <div className={styles.loader} data-done={ready} aria-hidden={ready} role="status">
-        <p className={styles.logo}>
-          COD<span>RAMMER</span>
-        </p>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className={styles.logo} src="/brand/logo-240.webp" alt="Codrammer" width={720} height={240} />
         <div className={styles.bar}>
           <span style={{ transform: `scaleX(${progress})` }} />
         </div>
