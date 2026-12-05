@@ -1,0 +1,288 @@
+/*
+ * The character is drawn on the page canvas behind this section. lib/character.ts writes the head
+ * position and scene width onto the stage as --hx, --hy and --s (px), so the copy can sit around him.
+ */
+.hero {
+  /* the hero copy simply scrolls up with the page when he leaves */
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 480px;
+  overflow: hidden;
+}
+
+/* ---------- speech bubble beside the face ---------- */
+.bubble {
+  position: absolute;
+  left: min(calc(var(--hx) + var(--s) * 0.07), calc(100% - 170px));
+  top: max(calc(var(--row-top) - 10px), 120px); /* just above the name row */
+  pointer-events: none;
+}
+.bubble span {
+  display: block;
+  padding: 10px 16px;
+  background: #fff;
+  border-radius: 18px 18px 18px 4px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(0.85rem, 1.3vw, 1.1rem);
+  white-space: nowrap;
+  box-shadow: 0 12px 30px -14px rgb(31 27 23 / 0.45);
+  opacity: 0;
+  transform: translateY(-100%) translateY(8px) scale(0.85);
+  transform-origin: 0 100%;
+  transition: opacity 0.35s, transform 0.45s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.bubble[data-visible="true"] span {
+  opacity: 1;
+  transform: translateY(-100%);
+}
+
+/* ---------- name: "Usama" left of him, "Shaheen" right ---------- */
+.hero {
+  --name-size: clamp(2rem, 4.6vw, 5rem); /* Nasalization is wide */
+  --side-gap: calc(var(--s) * 0.11); /* clear of his head and shoulders */
+  --nav-bottom: 84px; /* floating glass nav + breathing room */
+  --row-top: max(calc(var(--hy) - var(--s) * 0.05), calc(var(--nav-bottom) + 28px));
+  --panel-top: calc(var(--row-top) + var(--name-size) * 1.05 + 18px);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.word {
+  position: absolute;
+  top: var(--row-top);
+  margin: 0;
+  font-family: var(--font-name), var(--font-display), sans-serif;
+  font-weight: 400;
+  font-size: var(--name-size);
+  line-height: 1;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-shadow: 0 2px 24px rgb(255 255 255 / 0.7);
+  opacity: 0;
+  filter: blur(8px);
+  transition: opacity 0.8s ease, transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.8s ease;
+}
+.word[data-visible="true"] {
+  opacity: 1;
+  filter: none;
+  transform: none;
+}
+.wordLeft {
+  right: calc(100% - var(--hx) + var(--side-gap));
+  transform: translateX(-40px);
+}
+.wordRight {
+  left: calc(var(--hx) + var(--side-gap));
+  transform: translateX(40px);
+  transition-delay: 0.15s;
+}
+
+/* ---------- panels around the character ---------- */
+/* frosted-glass cards */
+.panel {
+  position: absolute;
+  padding: 20px 24px;
+  border-radius: 20px;
+  background: rgb(250 247 243 / 0.55);
+  border: 1px solid rgb(255 255 255 / 0.7);
+  backdrop-filter: blur(16px) saturate(1.3);
+  -webkit-backdrop-filter: blur(16px) saturate(1.3);
+  box-shadow:
+    0 20px 40px -24px rgb(31 27 23 / 0.35),
+    inset 0 1px 0 rgb(255 255 255 / 0.6);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.panel[data-visible="true"] {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+}
+
+/* under "Usama" */
+.panelLeft {
+  right: calc(100% - var(--hx) + var(--side-gap));
+  top: var(--panel-top);
+  width: min(380px, calc(var(--hx) - var(--side-gap) - 24px));
+  transform: translateY(14px);
+}
+
+/* under "Shaheen" */
+.panelRight {
+  left: calc(var(--hx) + var(--side-gap));
+  top: var(--panel-top);
+  width: min(380px, calc(100% - var(--hx) - var(--side-gap) - 24px));
+  transform: translateY(14px);
+}
+
+/* above his head */
+.panelUp {
+  left: var(--hx);
+  /* just under the nav, between the two halves of the name */
+  top: max(var(--nav-bottom), calc(var(--row-top) - 64px));
+  width: max-content;
+  max-width: calc(100% - 32px);
+  padding: 12px 32px;
+  white-space: nowrap; /* one wide line, so it fits between the nav and the name */
+  border-radius: 999px;
+  text-align: center;
+  transform: translate(-50%, -12px);
+}
+.panelUp[data-visible="true"] { transform: translate(-50%, 0); }
+
+.kicker {
+  margin: 0 0 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.role {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.1rem, 1.7vw, 1.5rem);
+  line-height: 1.25;
+}
+
+.intro {
+  margin: 8px 0 0;
+  color: #4d453e;
+  font-size: 0.98rem;
+  line-height: 1.55;
+}
+
+.tagline {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(0.85rem, 1.15vw, 1.05rem);
+}
+@media (max-width: 1000px) {
+  .panelUp { white-space: normal; width: min(640px, calc(100% - 32px)); }
+}
+
+.cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 22px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: transform 0.2s, background 0.2s, color 0.2s;
+}
+.btn:hover { transform: translateY(-2px); }
+.btnPrimary {
+  background: var(--ink);
+  color: #fff;
+}
+.btnGhost { border: 1.5px solid var(--ink); }
+.btnGhost:hover { background: var(--ink); color: #fff; }
+
+.social {
+  list-style: none;
+  display: flex;
+  gap: 18px;
+  margin: 16px 0 0;
+  padding: 0;
+  font-size: 0.88rem;
+}
+.social a {
+  color: var(--muted);
+  text-decoration: none;
+  border-bottom: 1px solid rgb(31 27 23 / 0.2);
+  padding-bottom: 2px;
+}
+.social a:hover { color: var(--ink); border-color: var(--ink); }
+
+/* ---------- first-time hint ---------- */
+.hint {
+  position: absolute;
+  left: 50%;
+  bottom: max(4vh, 20px);
+  margin: 0;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgb(250 247 243 / 0.7);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--muted);
+  white-space: nowrap;
+  transform: translateX(-50%);
+  opacity: 0;
+  transition: opacity 0.5s;
+  pointer-events: none;
+}
+.hint[data-visible="true"] { opacity: 1; }
+:global(html[data-scrolled="true"]) .hint { opacity: 0; }
+.arrow {
+  display: inline-block;
+  animation: nudge 1.4s ease-in-out infinite;
+}
+.arrow:last-child { animation-direction: reverse; }
+.hintTouch { display: none; }
+@media (hover: none) {
+  .hintPointer { display: none; }
+  .hintTouch { display: inline; }
+}
+@keyframes nudge {
+  50% { transform: translateX(-4px); }
+}
+
+/* ---------- phones: "Usama" top-left, "Shaheen" bottom-right, panels above "Shaheen" ---------- */
+@media (max-width: 760px) {
+  .hero { --name-size: clamp(1.9rem, 9vw, 2.8rem); }
+  .wordLeft { left: 16px; right: auto; top: calc(var(--nav-bottom) + 8px); }
+  .wordRight { right: 16px; left: auto; top: auto; bottom: max(3vh, 20px); }
+
+  .panel,
+  .panelLeft,
+  .panelRight,
+  .panelUp {
+    left: 16px;
+    right: 16px;
+    top: auto;
+    bottom: calc(max(3vh, 20px) + var(--name-size) + 16px);
+    width: auto;
+    max-width: none;
+    padding: 16px;
+    border-radius: 20px;
+    text-align: center;
+    transform: translateY(16px);
+  }
+  .panel[data-visible="true"],
+  .panelUp[data-visible="true"] { transform: none; }
+  .cta, .social { justify-content: center; }
+  .hint { bottom: calc(max(3vh, 20px) + var(--name-size) + 16px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .word, .panel { transition: opacity 0.2s; }
+  .arrow { animation: none; }
+}

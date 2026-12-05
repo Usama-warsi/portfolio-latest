@@ -1,0 +1,292 @@
+.top {
+  /* above the deck, whose tilted cards can rise behind the counter */
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.top .counter { margin-bottom: 18px; }
+
+.counter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  color: #8a8077;
+}
+.counter strong { color: var(--ink); font-size: 1.6rem; }
+.arrows {
+  display: inline-flex;
+  margin-left: 10px;
+  padding: 4px;
+  border-radius: 999px !important;
+}
+.arrows button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+.arrows button:hover:not(:disabled) { background: rgb(255 255 255 / 0.8); }
+.arrows button:disabled { opacity: 0.35; cursor: default; }
+
+/* perspective lives on the wrapper so the reveal slide (on .content > *) and the tilt don't clash */
+.stage {
+  /* The reference has a rising top edge and a slightly falling bottom edge. */
+  perspective: 1600px;
+  perspective-origin: 50% 78%;
+}
+
+.browser {
+  /* keep the whole section (title, text and buttons) on one screen: the preview gives up height
+     first. ~470px is everything else in the section; 1.65 is the preview's width/height. */
+  width: min(100%, calc((100svh - var(--reserve, 420px)) * 1.65));
+  margin: 0;
+  overflow: hidden;
+  padding: 0;
+  cursor: zoom-in;
+  /* the design's tilt: right edge nearer and higher, as if the window is turned toward us */
+  transform: rotateY(-30deg) rotateZ(-0.8deg);
+  transform-origin: 0 50%;
+  transform-style: flat;
+  border: 2px solid rgb(255 255 255 / 0.9);
+  border-radius: 22px;
+  background: #faf8f5;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow:
+    0 22px 38px -16px rgb(74 60 48 / 0.24),
+    0 5px 12px rgb(74 60 48 / 0.06),
+    inset 0 1px 0 #fff;
+  transition: translate 0.25s, box-shadow 0.25s;
+}
+.browser:hover { translate: 0 -4px; box-shadow: 0 30px 50px -22px rgb(31 27 23 / 0.45); }
+.chrome {
+  display: flex;
+  gap: 7px;
+  padding: 12px 16px;
+  background: #dedad6;
+}
+.chrome i {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #ff5f57;
+}
+.chrome i:nth-child(2) { background: #febc2e; }
+.chrome i:nth-child(3) { background: #28c840; }
+.browser img {
+  display: block;
+  width: 100%;
+  /* full width, natural ratio while there is room; on short screens it is cut from the bottom so
+     title, text and buttons still fit (36px = the window bar above the screenshot) */
+  height: min(calc(var(--pw) / 1.97), calc(100svh - var(--reserve, 420px) - 36px));
+  object-fit: cover;
+  object-position: top;
+  background: #fff;
+}
+/*
+ * Changing project slides along the preview's tilt: the frame is turned 16deg (left side further
+ * away), so the slide runs along that same slanted plane. rotateY(-16deg) translateX() rotateY(16deg)
+ * moves the page along the tilted line without turning it any further.
+ * Next: the current project slides back-left into the distance, the next one comes in from the
+ * front-right. Previous: the reverse.
+ */
+.slides {
+  display: grid;
+  perspective: 1600px;
+  perspective-origin: 50% 40%;
+  /* nothing that slides away may cross onto the character: clip at the content's left edge only */
+  clip-path: inset(-300px -50vw -300px 0);
+}
+.projectSlide {
+  grid-area: 1 / 1;
+  min-width: 0;
+  position: relative;
+}
+.outgoing { pointer-events: none; z-index: 2; }
+
+/* only the current project moves; the next one is already there underneath and never fades.
+   Just its copy waits until the leaving copy has moved off, so two texts don't overlap. */
+.slides[data-dir] .outgoing { animation: slideOut 0.7s cubic-bezier(0.45, 0, 0.55, 1) both; }
+.slides[data-dir] .incoming { animation: hold 0.7s linear both; }
+.slides[data-dir] .incoming .info { animation: copyIn 0.7s ease both; }
+/* the leaving project's deck would show the incoming one twice */
+.slides[data-dir] .outgoing .deck { display: none; }
+
+@keyframes slideOut {
+  0% { opacity: 1; transform: none; }
+  70% { opacity: 0; }
+  100% {
+    opacity: 0;
+    transform: rotateY(-16deg) translateX(calc(var(--dir) * -70%)) rotateY(16deg);
+  }
+}
+@keyframes hold {
+  from { opacity: 1; }
+  to { opacity: 1; }
+}
+@keyframes copyIn {
+  0%, 35% { opacity: 0; }
+  100% { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .projectSlide, .projectSlide .info { animation-duration: 0.01ms !important; }
+}
+
+.meta {
+  margin: 6px 0 0;
+  font-size: 0.95rem;
+  color: #8a8077;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 26px;
+  margin-top: 20px;
+}
+
+.stage { margin-bottom: 22px; }
+.stage .browser { margin-bottom: 0; }
+
+/* ---------- next projects: a deck behind the preview ---------- */
+.stage {
+  position: relative;
+  /* room on the right/top for the cards peeking out behind */
+  /* Keep room for the rear cards without changing the main preview's size. */
+  /* always the full column width; on short screens the screenshot gets shorter instead (below) */
+  width: calc(100% / 1.35);
+  margin-top: 40px;
+}
+.stage .browser {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+}
+/* preview width as a length, for the screenshot height above */
+.stage { container-type: inline-size; }
+.browser { --pw: 100cqw; }
+.deck {
+  list-style: none;
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  /* Each card uses the same local projection as the main browser. */
+}
+.deck li {
+  position: absolute;
+  inset: 0;
+  z-index: calc(4 - var(--i));
+  perspective: 1600px;
+  perspective-origin: 50% 78%;
+  transform: translateX(calc(10% + var(--i) * 5%));
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.deck li:hover {
+  transform: translateX(calc(10% + var(--i) * 5%));
+}
+.deck button {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 2px solid rgb(255 255 255 / 0.95);
+  border-radius: 22px;
+  transform: rotateY(-30deg) rotateZ(-0.8deg);
+  transform-origin: 0 50%;
+  overflow: hidden;
+  background: #fff;
+  cursor: pointer;
+  box-shadow: 0 18px 30px -18px rgb(31 27 23 / 0.5);
+}
+.deck button:focus-visible { outline: 2px solid #d9a400; outline-offset: 3px; }
+.miniChrome {
+  display: flex;
+  gap: 7px;
+  padding: 12px 16px;
+  background: #f4f1ec;
+}
+.miniChrome i {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #ff5f57;
+}
+.miniChrome i:nth-child(2) { background: #febc2e; }
+.miniChrome i:nth-child(3) { background: #28c840; }
+.deck img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+.stackLabel {
+  position: absolute;
+  right: 14px;
+  top: 9px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--accent);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--accent-ink);
+}
+
+.info { min-width: 0; }
+
+@media (max-width: 760px) {
+  .browser { width: 100%; transform: none; margin-bottom: 16px; }
+  .stage { width: 100%; margin-top: 0; }
+  .deck { display: none; }
+  .counter { font-size: 1rem; }
+  .counter strong { font-size: 1.2rem; }
+}
+
+/* every project must fit the same space: one-line title, at most two lines of text */
+.info h2 {
+  font-size: clamp(1.5rem, 2.6vw, 2.8rem);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.info > p:nth-of-type(2) {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+@media (max-width: 760px) {
+  .info h2 { white-space: normal; }
+}
+
+/* short laptop screens: everything else in the section tightens so the preview can stay big */
+@media (max-height: 780px) and (min-width: 761px) {
+  .slides { --reserve: 378px; }
+  .stage { margin-top: 26px; }
+  .stage { margin-bottom: 14px; }
+  .info h2 { font-size: clamp(1.4rem, 2.3vw, 2.3rem); }
+  .actions { margin-top: 12px; }
+}
+
+/* the portfolio column is a little wider than the others so the preview can be big */
+/* 50 / 50: the character keeps the left half, the portfolio slide fills the right half */
+.wide { width: calc(50vw - clamp(16px, 5vw, 80px)) !important; }
+@media (max-width: 760px) {
+  .wide { width: 100% !important; }
+}
+@media (max-height: 700px) and (min-width: 761px) {
+  .slides { --reserve: 390px; }
+}

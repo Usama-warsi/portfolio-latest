@@ -1,0 +1,135 @@
+.card {
+  display: block;
+  width: 100%;
+  margin-top: 14px;
+  padding: 16px 18px;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+}
+
+/* the whole card opens the resume drawer */
+.click {
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+}
+.click:hover {
+  transform: translateY(-2px);
+  background: rgb(250 247 243 / 0.75);
+}
+.click:focus-visible { outline: 2px solid #d9a400; outline-offset: 3px; }
+
+.cardHead {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+.cardHead > span:nth-child(2) {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+.h3 {
+  margin: 2px 0 2px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.08rem;
+}
+.sub {
+  font-size: 0.86rem;
+  color: #6b625a;
+}
+
+.more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.cardHead .more { margin-top: 2px; }
+
+.logos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+.logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  width: 58px;
+}
+.logo svg {
+  box-sizing: content-box;
+  padding: 11px;
+  border-radius: 14px;
+  background: rgb(255 255 255 / 0.85);
+  box-shadow: 0 6px 14px -10px rgb(31 27 23 / 0.5);
+}
+.logo small {
+  font-size: 0.72rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.split .card {
+  display: flex;
+  flex-direction: column;
+}
+
+.latest {
+  display: flex;
+  flex-direction: column;
+  margin-top: 14px;
+  padding-left: 14px;
+  border-left: 2px solid rgb(124 77 255 / 0.3);
+  font-size: 0.88rem;
+  flex: 1;
+}
+.latest strong {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+}
+.latest b { font-weight: 600; }
+
+.now {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #dff5e8;
+  color: #1f9d55;
+  font-size: 0.7rem;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 1100px) {
+  .split { grid-template-columns: 1fr; gap: 0; }
+}
+@media (max-width: 760px) {
+  .cardHead .more { display: none; }
+  .logo { width: 50px; }
+}
+
+@media (max-height: 780px) and (min-width: 761px) {
+  .card { margin-top: 10px; padding: 12px 16px; }
+  .logos { margin-top: 10px; gap: 8px; }
+  .logo svg { padding: 8px; }
+  .latest { margin-top: 10px; }
+  .more { margin-top: 8px; }
+}

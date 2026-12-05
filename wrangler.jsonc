@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "codrammer-portfolio",
+  "compatibility_date": "2026-10-01",
+  // handles /api/contact (form -> Slack); everything else is the static site in ./out
+  "main": "worker/index.ts",
+  "assets": {
+    "directory": "./out",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  }
+  // secret: SLACK_WEBHOOK_URL (local: .dev.vars, live: `npx wrangler secret put SLACK_WEBHOOK_URL`)
+}

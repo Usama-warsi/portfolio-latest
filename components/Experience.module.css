@@ -1,0 +1,81 @@
+.stage {
+  --hx: 50vw;
+  --hy: 30vh;
+  --s: 100vw;
+  position: relative;
+}
+
+/* the character stays put behind every section */
+.canvas {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  height: 100lvh;
+  display: block;
+  background: var(--bg);
+}
+
+/* full-screen loader: everything is downloaded before the animation starts */
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  background: var(--bg);
+  transition: opacity 0.7s ease, visibility 0.7s;
+}
+.loader[data-done="true"] {
+  opacity: 0;
+  visibility: hidden;
+}
+.logo {
+  margin: 0;
+  font-family: var(--font-name), var(--font-display), sans-serif;
+  font-size: clamp(1.6rem, 4vw, 2.6rem);
+  letter-spacing: 0.04em;
+}
+.logo span { color: var(--accent); }
+.bar {
+  width: min(280px, 60vw);
+  height: 4px;
+  border-radius: 4px;
+  background: rgb(31 27 23 / 0.12);
+  overflow: hidden;
+}
+.bar span {
+  display: block;
+  height: 100%;
+  background: var(--ink);
+  transform-origin: 0 50%;
+  transition: transform 0.25s ease;
+}
+.percent {
+  margin: 0;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+/* page scrollbar (the native one is hidden because the animation drives the scroll) */
+.rail {
+  position: fixed;
+  top: 8px;
+  right: 3px;
+  bottom: 8px;
+  z-index: 30;
+  width: 4px;
+  pointer-events: none;
+}
+.rail span {
+  display: block;
+  width: 100%;
+  border-radius: 4px;
+  background: var(--accent);
+  box-shadow: 0 0 0 1px rgb(31 27 23 / 0.08);
+}

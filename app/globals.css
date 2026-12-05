@@ -1,0 +1,35 @@
+:root {
+  --bg: #e6dfd8; /* matches the wall in the frames; keep in sync with Hero.tsx */
+  --ink: #1f1b17;
+  --muted: #6b625a;
+  --accent: #f4c430; /* hoodie yellow */
+  --accent-ink: #2a2105;
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html,
+body { margin: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body), system-ui, sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+a { color: inherit; }
+
+/* thin yellow scrollbars everywhere (drawer, phone sheets, ...) */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent) transparent;
+}
+*::-webkit-scrollbar { width: 6px; height: 6px; }
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 6px; }
+*::-webkit-scrollbar-thumb:hover { background: #d9a400; }
