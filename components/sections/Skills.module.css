@@ -64,7 +64,7 @@
   flex-direction: column;
   align-items: center;
   gap: 5px;
-  width: 58px;
+  min-width: 58px; /* grows with long names (WooCommerce) instead of overlapping the next one */
 }
 .logo svg {
   box-sizing: content-box;
@@ -123,7 +123,7 @@
 }
 @media (max-width: 760px) {
   .cardHead .more { display: none; }
-  .logo { width: 50px; }
+  .logo { min-width: 50px; }
 }
 
 @media (max-height: 780px) and (min-width: 761px) {
