@@ -83,9 +83,10 @@ const GLIDE_MS = 1100; // page glide for jumps and scrolling inside a tall secti
 // decoding one takes ~10ms, far quicker than the 42ms a frame is on screen.
 const DECODE_BEHIND = 3;
 const DECODE_AHEAD = 12;
-// Sections whose frames are downloaded before the page shows (about + skills); later ones load
-// in the background meanwhile.
-const PRELOAD_SECTIONS = 2;
+// Frames downloaded before the loader hides: just the opening of the hero (~2.5s of animation,
+// a few MB). Everything else streams in behind while he plays, in playback order; a frame he
+// needs that isn't here yet jumps the queue (and playback holds on it rather than skipping).
+const PRELOAD_FRAMES = 60;
 
 type Options = {
   canvas: HTMLCanvasElement;
@@ -623,9 +624,8 @@ export function createCharacter(opts: Options) {
     resize();
     const first: number[] = [];
     for (let n = SEG.intro[0]; n <= SEG.greet[1]; n++) first.push(n);
-    // the loader waits for the hero and the first PRELOAD_SECTIONS sections (enter clips + idle loops)
-    const blockUntil = SECTIONS[Math.min(PRELOAD_SECTIONS, SECTIONS.length - 1)]!.idle[1];
-    await store.load(first, blockUntil, opts.onProgress, isCancelled);
+    // the loader only waits for the first PRELOAD_FRAMES hero frames
+    await store.load(first, PRELOAD_FRAMES, opts.onProgress, isCancelled);
     if (cancelled) return;
 
     if (reduceMotion) {

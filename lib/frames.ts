@@ -3,7 +3,7 @@
  *
  * Frames were upscaled 4x with Real-ESRGAN and exported twice: /frames/4k (3840px wide) for large
  * screens and /frames/hd (1920px) for phones and small screens, both served from the CDN (lib/cdn.ts).
- * Only the frames up to the first sections are downloaded behind the loader; the rest keep
+ * Only the opening hero frames are downloaded behind the loader; the rest keep
  * downloading in the background after the page is shown (a frame that is needed but not here yet
  * jumps the queue). Frames are kept as compressed blobs; only the ones around the playhead are
  * decoded into ImageBitmaps, because keeping ~1700 decoded 4K frames in memory isn't possible.

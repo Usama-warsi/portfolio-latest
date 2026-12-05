@@ -22,8 +22,8 @@ CLOUDFLARE_ACCOUNT_ID=11c653110b48a3a5f023ed6ff3448bcb npx wrangler r2 object pu
 ```
 The site Worker itself is in the **Codrammer01** account (`CLOUDFLARE_ACCOUNT_ID=da789ab5e89827d39150a4b2fe2a1a2f npm run deploy`).
 
-Loading: the loader waits only for the hero + first 2 sections' frames (`PRELOAD_SECTIONS` in
-`lib/character.ts`); the rest download in the background.
+Loading: the loader waits only for the first hero frames (`PRELOAD_FRAMES` in
+`lib/character.ts`); the rest download in the background while he plays.
 
 ## Hero character
 - Frames: `public/frames/frame_0001.webp … frame_0480.webp`, extracted from `assets/uservideo.mp4` (24fps).
