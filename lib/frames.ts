@@ -9,7 +9,7 @@
  * decoded into ImageBitmaps, because keeping ~1700 decoded 4K frames in memory isn't possible.
  */
 
-import { cdn } from "./cdn";
+import { cdn, CDN_URL } from "./cdn";
 
 export type FrameSet = "4k" | "hd";
 
@@ -32,8 +32,11 @@ export function exists(n: number) {
 }
 
 const pad = (n: number) => String(n).padStart(4, "0");
-const frameSrc = (set: FrameSet, n: number) =>
-  cdn(n <= HERO_FRAMES ? `/frames/${set}/h_${pad(n)}.webp` : `/frames/${set}/f_${pad(videoOf(n))}.webp`);
+const frameSrc = (set: FrameSet, n: number) => {
+  const path = n <= HERO_FRAMES ? `/frames/${set}/h_${pad(n)}.webp` : `/frames/${set}/f_${pad(videoOf(n))}.webp`;
+  // Bypass CDN entries cached before the frames consistently returned CORS headers.
+  return cdn(CDN_URL ? `${path}?v=20261209` : path);
+};
 
 /** 4K for large, sharp screens; 1080p for phones/tablets and small windows. */
 export function pickSet(): FrameSet {
