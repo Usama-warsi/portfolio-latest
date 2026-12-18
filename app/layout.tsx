@@ -25,7 +25,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {children}
         {/* chat widget (Cynn Studios chatbot) */}
         <Script
-          src="https://chat.cynnstudios.com/chatbot.js?id=4d8e9dc8-9883-4f0a-9ddd-c07575d8f890"
+          src="https://chat.cynnstudios.com/chatbot.js?id=eca2e428-57db-4d60-8bd6-0e7041a90b43"
           strategy="afterInteractive"
         />
       </body>
